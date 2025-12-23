@@ -1,0 +1,838 @@
+/* Insights Tab Styles */
+.insights-tab-container {
+  padding: 20px 0;
+}
+
+/* Comparison Metric Cards */
+.comparison-metric-card {
+  border: 1px solid #e3e6f0;
+  transition: all 0.3s ease;
+  height: 100%;
+  position: relative;
+}
+
+.comparison-metric-card:hover {
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Special styling for opportunity and high performance cards */
+.comparison-metric-card.border-warning {
+  border: 2px solid #ffc107 !important;
+  background: linear-gradient(to bottom, #fff9e6 0%, #ffffff 100%);
+}
+
+.comparison-metric-card.border-success {
+  border: 2px solid #198754 !important;
+  background: linear-gradient(to bottom, #e6f4ea 0%, #ffffff 100%);
+}
+
+.comparison-metric-card.border-warning:hover {
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(255, 193, 7, 0.25);
+}
+
+.comparison-metric-card.border-success:hover {
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(25, 135, 84, 0.25);
+}
+
+.comparison-badge {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.metric-values {
+  margin-top: 1rem;
+}
+
+.comparison-bar-container {
+  margin-top: 0.5rem;
+}
+
+.comparison-bar-container .progress {
+  height: 25px;
+  background-color: #f8f9fa;
+}
+
+.comparison-bar-container .progress-bar {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Common Words Section */
+.common-words-card {
+  border: 1px solid #e3e6f0;
+  transition: all 0.3s ease;
+  min-height: 400px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.common-words-card:hover {
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.common-words-card .card-header {
+  flex-shrink: 0;
+  border-bottom: 1px solid #e3e6f0;
+}
+
+.common-words-card .card-body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.words-list {
+  font-size: 0.95rem;
+}
+
+.words-list .list-group-item {
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
+
+.words-list .list-group-item:hover {
+  background-color: #f8f9fa;
+}
+
+.words-list .badge-warning {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.4rem;
+}
+
+/* Prompt Section */
+.prompt-section-card {
+  border: 2px solid #0d6efd;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  margin-top: 2rem;
+}
+
+.prompt-section-card .card-header {
+  background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+  color: white;
+  border-bottom: none;
+}
+
+.prompt-section-card .card-header h6 {
+  color: white;
+  font-weight: 600;
+}
+
+.prompt-textarea {
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.prompt-textarea:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Accordion Styles */
+.accordion-button {
+  font-weight: 600;
+  background-color: #f8f9fa;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: #0d6efd;
+}
+
+/* Loading and Error States */
+.insights-tab-container .spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .comparison-metric-card {
+    margin-bottom: 1rem;
+  }
+  
+  .common-words-card {
+    min-height: 350px;
+    max-height: 450px;
+  }
+  
+  .prompt-section-card {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .insights-tab-container {
+    padding: 10px 0;
+  }
+  
+  .comparison-badge {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .metric-values {
+    font-size: 0.9rem;
+  }
+  
+  .common-words-card {
+    min-height: 300px;
+    max-height: 400px;
+  }
+  
+  .words-list {
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(25, 135, 84, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
+  }
+}
+
+/* Apply pulse animation to high performance badges */
+.comparison-badge.bg-success {
+  animation: pulse 2s infinite;
+}
+
+.comparison-metric-card,
+.common-words-card,
+.prompt-section-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Status Colors */
+.bg-danger.comparison-badge {
+  background-color: #dc3545 !important;
+}
+
+.bg-warning.comparison-badge {
+  background-color: #ffc107 !important;
+  color: #212529 !important;
+}
+
+.bg-secondary.comparison-badge {
+  background-color: #6c757d !important;
+}
+
+.bg-info.comparison-badge {
+  background-color: #0dcaf0 !important;
+  color: #212529 !important;
+}
+
+.bg-success.comparison-badge {
+  background-color: #198754 !important;
+}
+
+/* Progress Bar Variants */
+.progress-bar.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.progress-bar.bg-warning {
+  background-color: #ffc107 !important;
+}
+
+.progress-bar.bg-secondary {
+  background-color: #6c757d !important;
+}
+
+.progress-bar.bg-info {
+  background-color: #0dcaf0 !important;
+}
+
+.progress-bar.bg-success {
+  background-color: #198754 !important;
+}
+
+/* List Group Customization */
+.list-group-item {
+  border-left: none;
+  border-right: none;
+  padding: 0.75rem 0;
+}
+
+.list-group-item:first-child {
+  border-top: none;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Button Styles */
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Alert Customization */
+.alert-info {
+  background-color: #cff4fc;
+  border-color: #b6effb;
+  color: #055160;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border-color: #f5c2c7;
+  color: #842029;
+}
+
+/* GPT Insights Card */
+.gpt-insights-card {
+  border: 2px solid #198754;
+  box-shadow: 0 0.15rem 1.75rem 0 rgba(25, 135, 84, 0.15);
+  animation: slideIn 0.5s ease-out;
+}
+
+.gpt-insights-card .card-header {
+  border-bottom: none;
+  font-weight: 600;
+}
+
+.gpt-insights-card .card-header h6 {
+  color: white;
+  margin: 0;
+}
+
+.gpt-insights-content {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #333;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.gpt-insights-content p {
+  text-align: justify;
+  margin-bottom: 1rem;
+}
+
+.gpt-insights-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Scrollbar styling for GPT insights */
+.gpt-insights-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.gpt-insights-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.gpt-insights-content::-webkit-scrollbar-thumb {
+  background: #198754;
+  border-radius: 4px;
+}
+
+.gpt-insights-content::-webkit-scrollbar-thumb:hover {
+  background: #157347;
+}
+
+/* Animation for GPT insights appearance */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* JSON Display Styling */
+.json-display {
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.json-display strong {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.json-display .text-muted {
+  color: #495057 !important;
+  font-weight: 400;
+}
+
+.json-display .badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.4rem;
+  margin-right: 0.5rem;
+}
+
+/* JSON Collapsible Structure */
+.json-key-header {
+  padding: 5px 10px;
+  background-color: rgba(13, 110, 253, 0.05);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.json-key-header:hover {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.json-object-container,
+.json-array-container {
+  margin-bottom: 5px;
+}
+
+.json-nested-content {
+  border-left: 2px solid #dee2e6;
+  padding-left: 10px;
+  animation: slideDown 0.2s ease-out;
+}
+
+.json-primitive {
+  padding: 2px 0;
+}
+
+.json-root {
+  padding: 5px;
+}
+
+/* Animation for collapsible content */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+/* Chevron icon animation */
+.bi-chevron-right,
+.bi-chevron-down {
+  transition: transform 0.2s ease;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.chat-input-content {
+  border: 1px solid #dee2e6;
+  background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+}
+
+.chat-input-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-input-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.chat-input-content::-webkit-scrollbar-thumb {
+  background: #6c757d;
+  border-radius: 4px;
+}
+
+.chat-input-content::-webkit-scrollbar-thumb:hover {
+  background: #5a6268;
+}
+
+/* ============================================
+   STRUCTURED INSIGHTS DISPLAY STYLES
+   ============================================ */
+
+/* Insight Card Styles */
+.insight-card {
+  transition: all 0.3s ease;
+  border-width: 2px;
+  animation: fadeInUp 0.4s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.insight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+.insight-card .card-header {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+  padding: 0.875rem 1.25rem;
+  font-weight: 600;
+}
+
+.insight-card .card-body {
+  padding: 1.25rem;
+}
+
+.insight-text {
+  color: #2c3e50;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  text-align: justify;
+}
+
+.insight-text .text-primary {
+  color: #0d6efd !important;
+  font-weight: 600;
+  background: rgba(13, 110, 253, 0.08);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* Structured Insights Container */
+.structured-insights {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Language Toggle Buttons */
+.structured-insights .btn-group .btn {
+  font-weight: 500;
+  padding: 0.375rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.structured-insights .btn-group .btn:hover {
+  transform: scale(1.05);
+}
+
+/* Goal-specific Border Colors with Opacity */
+.insight-card.border-success {
+  border-color: rgba(25, 135, 84, 0.5) !important;
+}
+
+.insight-card.border-primary {
+  border-color: rgba(13, 110, 253, 0.5) !important;
+}
+
+.insight-card.border-info {
+  border-color: rgba(13, 202, 240, 0.5) !important;
+}
+
+.insight-card.border-warning {
+  border-color: rgba(255, 193, 7, 0.5) !important;
+}
+
+.insight-card.border-danger {
+  border-color: rgba(220, 53, 69, 0.5) !important;
+}
+
+.insight-card.border-dark {
+  border-color: rgba(33, 37, 41, 0.5) !important;
+}
+
+/* Goal-specific Header Colors with Opacity */
+.insight-card .bg-success.bg-opacity-10 {
+  background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+.insight-card .bg-primary.bg-opacity-10 {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+.insight-card .bg-info.bg-opacity-10 {
+  background-color: rgba(13, 202, 240, 0.1) !important;
+}
+
+.insight-card .bg-warning.bg-opacity-10 {
+  background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+.insight-card .bg-danger.bg-opacity-10 {
+  background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+.insight-card .bg-dark.bg-opacity-10 {
+  background-color: rgba(33, 37, 41, 0.1) !important;
+}
+
+/* Goal-specific Text Colors */
+.insight-card .text-success {
+  color: #198754 !important;
+}
+
+.insight-card .text-primary {
+  color: #0d6efd !important;
+}
+
+.insight-card .text-info {
+  color: #0dcaf0 !important;
+}
+
+.insight-card .text-warning {
+  color: #ffc107 !important;
+}
+
+.insight-card .text-danger {
+  color: #dc3545 !important;
+}
+
+.insight-card .text-dark {
+  color: #212529 !important;
+}
+
+/* Badge Styles */
+.insight-card .badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.insight-card .badge:hover {
+  transform: scale(1.05);
+}
+
+/* Copy Button */
+.insight-card .btn-outline-secondary {
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.insight-card .btn-outline-secondary:hover {
+  background-color: rgba(108, 117, 125, 0.1);
+  transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Add staggered animation delay for cards */
+.insight-card:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.insight-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.insight-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.insight-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.insight-card:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.insight-card:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+/* Responsive Design for Insight Cards */
+@media (max-width: 992px) {
+  .insight-card .card-body {
+    padding: 1rem;
+  }
+
+  .insight-text {
+    font-size: 0.9rem;
+  }
+
+  .structured-insights .btn-group .btn {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .insight-card {
+    margin-bottom: 1rem !important;
+  }
+
+  .insight-card .card-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .insight-card .card-header h6 {
+    font-size: 0.95rem;
+  }
+
+  .insight-text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .insight-card .badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .structured-insights h5 {
+    font-size: 1.1rem;
+  }
+
+  .structured-insights .btn-group {
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .structured-insights .btn-group .btn {
+    flex: 1;
+  }
+
+  .insight-card .card-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+
+  .insight-card .btn-outline-secondary {
+    position: absolute;
+    right: 1rem;
+    top: 0.75rem;
+  }
+}
+
+/* Info Alert at bottom */
+.structured-insights .alert-info {
+  border-left: 4px solid #0dcaf0;
+  background: linear-gradient(to right, rgba(13, 202, 240, 0.1), rgba(13, 202, 240, 0.05));
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Gradient Header for Main Insights Card */
+.gpt-insights-card .bg-gradient {
+  border: none;
+  padding: 1.25rem;
+}
+
+.gpt-insights-card .bg-gradient h5 {
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Accordion Customization for Insights */
+.gpt-insights-card .accordion-button {
+  font-weight: 500;
+  padding: 0.875rem 1.25rem;
+}
+
+.gpt-insights-card .accordion-button:not(.collapsed) {
+  background-color: rgba(102, 126, 234, 0.08);
+  color: #667eea;
+}
+
+.gpt-insights-card .accordion-button::after {
+  filter: brightness(0) saturate(100%) invert(35%) sepia(75%) saturate(1500%) hue-rotate(230deg);
+}
+
+/* Scrollbar for Long Insights */
+.structured-insights::-webkit-scrollbar {
+  width: 8px;
+}
+
+.structured-insights::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.structured-insights::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+}
+
+.structured-insights::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #5568d3 0%, #65408b 100%);
+}
+
+/* Regenerate Insights Button */
+.btn-regenerate-insights {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: #0d6efd !important;
+  color: #0d6efd !important;
+  transition: all 0.2s ease;
+}
+
+.btn-regenerate-insights:hover,
+.btn-regenerate-insights:focus {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+  border-color: #0d6efd !important;
+  color: #0d6efd !important;
+}
+
+.btn-regenerate-insights:active {
+  background-color: rgba(13, 110, 253, 0.2) !important;
+  border-color: #0d6efd !important;
+  color: #0d6efd !important;
+}

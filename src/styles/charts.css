@@ -1,0 +1,448 @@
+/* Chart styling for Instagram Analysis */
+.follower-chart-container {
+  position: relative;
+  padding: 0.5rem;
+}
+
+/* Chart Card Styling */
+.follower-chart-container .card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.follower-chart-container .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Chart Header Styling */
+.follower-chart-container .card-header {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 2px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+
+/* Responsive Chart Heights */
+@media (max-width: 768px) {
+  .recharts-responsive-container {
+    min-height: 250px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .recharts-responsive-container {
+    min-height: 280px;
+  }
+}
+
+@media (min-width: 1201px) {
+  .recharts-responsive-container {
+    min-height: 300px;
+  }
+}
+
+/* Tooltip Styling */
+.recharts-tooltip-wrapper {
+  z-index: 1000;
+}
+
+.recharts-default-tooltip {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #dee2e6 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Legend Styling */
+.recharts-legend-wrapper {
+  padding-top: 10px;
+}
+
+/* Grid Line Styling */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #e9ecef;
+  stroke-dasharray: 3, 3;
+}
+
+/* Axis Text Styling */
+.recharts-xAxis .recharts-text,
+.recharts-yAxis .recharts-text {
+  fill: #6c757d;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Active Dot Animation */
+.recharts-dot {
+  transition: r 0.3s ease;
+}
+
+.recharts-active-dot {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    r: 5;
+    opacity: 1;
+  }
+  50% {
+    r: 8;
+    opacity: 0.7;
+  }
+  100% {
+    r: 5;
+    opacity: 1;
+  }
+}
+
+/* Chart Loading State */
+.chart-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: #6c757d;
+}
+
+.chart-loading .spinner-border {
+  width: 2rem;
+  height: 2rem;
+  border-width: 0.2em;
+}
+
+/* Chart Error State */
+.chart-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: #dc3545;
+  text-align: center;
+  padding: 2rem;
+}
+
+.chart-error i {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Empty State */
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: #6c757d;
+  text-align: center;
+  padding: 2rem;
+}
+
+.chart-empty i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Chart Controls */
+.chart-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.chart-controls .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Media Table Scrollable Container */
+.media-table-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar Styling */
+.media-table-container::-webkit-scrollbar {
+  height: 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+}
+
+.media-table-container::-webkit-scrollbar-track {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.media-table-container::-webkit-scrollbar-thumb {
+  background-color: #6c757d;
+  border-radius: 6px;
+  border: 2px solid #f8f9fa;
+  min-width: 50px;
+}
+
+.media-table-container::-webkit-scrollbar-thumb:hover {
+  background-color: #5a6268;
+}
+
+/* Firefox Scrollbar */
+.media-table-container {
+  scrollbar-width: thin;
+  scrollbar-color: #6c757d #f8f9fa;
+}
+
+/* Media Table Styling */
+.media-table-container .table {
+  margin-bottom: 0;
+  min-width: 1200px; /* Ensure table has minimum width */
+  white-space: nowrap;
+}
+
+.media-table-container .table th {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 10;
+  border-bottom: 2px solid #dee2e6;
+  white-space: nowrap;
+  padding: 0.75rem;
+}
+
+.media-table-container .table td {
+  white-space: nowrap;
+  padding: 0.75rem;
+}
+
+/* Edge Shadow Indicators */
+.media-table-wrapper {
+  position: relative;
+}
+
+.media-table-wrapper::before,
+.media-table-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 12px; /* Account for scrollbar */
+  width: 30px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.media-table-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.1) 0%, transparent 100%);
+}
+
+.media-table-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.1) 0%, transparent 100%);
+}
+
+.media-table-wrapper.scroll-shadow-left::before {
+  opacity: 1;
+}
+
+.media-table-wrapper.scroll-shadow-right::after {
+  opacity: 1;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  display: none;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+@media (max-width: 1200px) {
+  .scroll-indicator {
+    display: block;
+  }
+}
+
+/* Metric Selector Styling */
+.metric-selector {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+
+.metric-selector .btn {
+  border: none;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.metric-selector .btn-outline-light {
+  color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.metric-selector .btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.metric-selector .btn-outline-light.active {
+  background-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Specific styling for primary (Feed) card */
+.bg-primary .metric-selector .btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.bg-primary .metric-selector .btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.bg-primary .metric-selector .btn-outline-light.active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Specific styling for danger (Reels) card */
+.bg-danger .metric-selector .btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.bg-danger .metric-selector .btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.bg-danger .metric-selector .btn-outline-light.active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.metric-selector .btn i {
+  font-size: 0.875rem;
+}
+
+/* Responsive metric selector */
+@media (max-width: 991px) {
+  .metric-selector .btn {
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Top Performers Cards */
+.top-performers-list {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.top-performers-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.top-performers-list::-webkit-scrollbar-track {
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+.top-performers-list::-webkit-scrollbar-thumb {
+  background: #dee2e6;
+  border-radius: 3px;
+}
+
+.top-performers-list::-webkit-scrollbar-thumb:hover {
+  background: #ced4da;
+}
+
+.top-performers-list > div:last-child {
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Badge styling for rankings */
+.top-performers-list .rounded-circle {
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* Hover effect for top performer items */
+.top-performers-list > div {
+  transition: background-color 0.2s ease;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  border-radius: 0.375rem;
+}
+
+.top-performers-list > div:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Metric value highlighting */
+.top-performers-list .h5 {
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.top-performers-list > div:hover .h5 {
+  transform: scale(1.05);
+}
+
+/* Card header styling for top performers */
+.card-header.bg-primary,
+.card-header.bg-danger {
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+.card-header.bg-primary h6,
+.card-header.bg-danger h6 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 576px) {
+  .follower-chart-container .card-header h6 {
+    font-size: 0.9rem;
+  }
+  
+  .recharts-xAxis .recharts-text,
+  .recharts-yAxis .recharts-text {
+    font-size: 10px;
+  }
+  
+  .follower-chart-container .col-lg-6 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .media-table-container::-webkit-scrollbar {
+    height: 10px;
+  }
+  
+  .media-table-container .table {
+    font-size: 0.875rem;
+  }
+  
+  .media-table-container .table th,
+  .media-table-container .table td {
+    padding: 0.5rem;
+  }
+}

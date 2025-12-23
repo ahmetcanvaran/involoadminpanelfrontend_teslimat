@@ -1,0 +1,181 @@
+/* Inference Data Tab Styles */
+
+/* Overview Cards */
+.inference-overview-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.inference-overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Hashtag Cloud */
+.hashtag-badge {
+  transition: transform 0.2s, opacity 0.2s;
+  cursor: default;
+}
+
+.hashtag-badge:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+/* Post Text Accordion */
+.post-text-accordion .accordion-button {
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+}
+
+.post-text-accordion .accordion-body {
+  background-color: #f8f9fa;
+  border-left: 3px solid #0d6efd;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Chunks Section */
+.chunk-accordion .accordion-item {
+  margin-bottom: 0.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+}
+
+.chunk-accordion .accordion-button {
+  background-color: #f8f9fa;
+}
+
+.chunk-accordion .accordion-button:not(.collapsed) {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}
+
+.chunk-token-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Progress Bars */
+.attention-mask-progress {
+  height: 1.5rem;
+}
+
+.attention-mask-progress .progress-bar {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Metadata Tables */
+.metadata-table td:first-child {
+  font-weight: 500;
+  color: #6c757d;
+  width: 50%;
+}
+
+.metadata-table td:last-child {
+  text-align: right;
+}
+
+/* User Info List */
+.user-info-list .list-group-item {
+  background-color: transparent;
+  padding: 0.5rem 0;
+}
+
+.user-info-list .list-group-item:first-child {
+  padding-top: 0;
+}
+
+/* Sub-tab Navigation */
+.inference-subtabs .nav-link {
+  color: #6c757d;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.inference-subtabs .nav-link:hover {
+  color: #0d6efd;
+  border-bottom-color: #0d6efd;
+}
+
+.inference-subtabs .nav-link.active {
+  color: #0d6efd;
+  border-bottom-color: #0d6efd;
+  background-color: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .inference-overview-card {
+    margin-bottom: 1rem;
+  }
+  
+  .hashtag-badge {
+    font-size: 0.85rem !important;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .chunk-accordion .accordion-button {
+    font-size: 0.85rem;
+  }
+  
+  .inference-subtabs .nav-link {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Animation for tab content */
+.tab-pane {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip Styles */
+.inference-tooltip .tooltip-inner {
+  max-width: 300px;
+  text-align: left;
+}
+
+/* Badge Variations */
+.badge-inference-status {
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 500;
+}
+
+/* Card Headers */
+.inference-card-header {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+  font-weight: 600;
+}
+
+/* Loading States */
+.inference-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  color: #6c757d;
+}
+
+.inference-loading .spinner-border {
+  width: 2rem;
+  height: 2rem;
+  border-width: 0.2rem;
+}
